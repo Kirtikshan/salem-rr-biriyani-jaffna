@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salem RR Biriyani - Royal Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:'Playfair Display', serif; color:#fff; background:#111; overflow-x:hidden; }
+
+/* Hero Section */
+#hero {
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:url('https://source.unsplash.com/1600x900/?south-indian-biriyani') center/cover no-repeat fixed;
+  text-align:center;
+  overflow:hidden;
+}
+#hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.6); z-index:0; }
+#hero h1 { font-family:'Righteous', cursive; font-size:60px; color:#FFD700; text-shadow:2px 2px 5px #000; animation:glow 2s infinite alternate; z-index:2; }
+#hero p { font-size:22px; margin:20px 0; color:#fffacd; z-index:2; }
+#hero .buttons { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; z-index:2; }
+button { background:#e50914; color:#fff; border:2px solid #FFD700; padding:15px 25px; font-size:18px; cursor:pointer; border-radius:10px; font-weight:bold; transition:all 0.3s ease; }
+button:hover { background:#ff1a2b; box-shadow:0 0 20px #FFD700; }
+
+/* Steam Animation */
+.steam { position:absolute; bottom:10%; width:30px; height:30px; background:rgba(255,255,255,0.2); border-radius:50%; animation:steamUp linear infinite; opacity:0.6; }
+@keyframes steamUp { 0% { transform: translateY(0) scale(0.5); opacity:0.6; } 100% { transform: translateY(-300px) scale(1.5); opacity:0; } }
+
+/* Spice Particles */
+#spice-container { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:1; }
+.spice { position:absolute; width:5px; height:5px; border-radius:50%; opacity:0.8; animation:floatSpice linear infinite; }
+@keyframes floatSpice { 0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity:0.5; } 50% { opacity:1; } 100% { transform: translateY(-50vh) translateX(200px) rotate(360deg); opacity:0; } }
+
+/* Section Titles */
+.section-title { text-align:center; color:#FFD700; margin-bottom:50px; font-size:42px; font-family:'Righteous', cursive; }
+.section-title::after { content:''; display:block; width:100px; height:3px; background:#e50914; margin:15px auto 0; border-radius:2px; }
+
+/* Menu Grid */
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; }
+.menu-item { background:#1a1a1a; padding:20px; border-radius:15px; text-align:center; transform:scale(1); transition:all 0.5s ease; position:relative; overflow:hidden; }
+.menu-item:hover { transform:scale(1.08); box-shadow:0 0 30px rgba(255,215,0,0.7); }
+.menu-item::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at top left, rgba(255,215,0,0.05), transparent 70%); opacity:0; transition:opacity 0.5s ease; }
+.menu-item:hover::before { opacity:1; }
+.menu-item img { width:100%; border-radius:15px; margin-bottom:15px; }
+.menu-item h3 { font-size:22px; color:#FFD700; text-shadow:1px 1px 3px #000; }
+
+/* Reviews */
+.reviews { display:flex; flex-direction:column; gap:30px; max-width:900px; margin:auto; }
+.review { background:#1a1a1a; padding:25px; border-radius:15px; font-style:italic; transform:translateY(50px); opacity:0; transition:all 1s ease; border-left:5px solid #FFD700; }
+.review.visible { transform:translateY(0); opacity:1; }
+
+/* Gallery */
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.gallery img { width:100%; border-radius:15px; transform:scale(1); transition:transform 0.5s ease, box-shadow 0.5s ease; }
+.gallery img:hover { transform:scale(1.05); box-shadow:0 0 30px #FFD700; }
+
+/* Sticky Order Button */
+#sticky-order { position:fixed; bottom:20px; right:20px; z-index:999; animation:bounce 2s infinite; }
+@keyframes bounce { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-10px);} }
+
+/* Glow Animation */
+@keyframes glow { from {text-shadow:0 0 5px #FFD700;} to {text-shadow:0 0 20px #FFD700;} }
+
+/* Footer */
+footer { background:#111; text-align:center; padding:40px 20px; border-top:2px solid #FFD700; }
+footer a { display:inline-block; margin:10px; color:#FFD700; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<!-- Spice Particles -->
+<div id="spice-container"></div>
+
+<!-- Hero Section -->
+<section id="hero">
+  <h1>Salem RR Biriyani</h1>
+  <p>Authentic South Indian flavors, served like royalty in Jaffna.</p>
+  <div class="buttons">
+    <button onclick="window.location.href='#order'">Order Now — Visit Us</button>
+    <button onclick="window.open('https://www.ubereats.com/lk','_blank')">Uber Eats</button>
+    <button onclick="window.open('https://qickfood.com/','_blank')">QickFood</button>
+    <button onclick="window.open('https://xeat.lk/','_blank')">Xeat</button>
+    <button onclick="window.open('https://pickme.lk/','_blank')">PickMe</button>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2 class="section-title">Our Royal Story</h2>
+  <p>At Salem RR Biriyani, each grain of rice is infused with fragrant spices and cooked to perfection. Step into our warm dining space and experience a feast fit for royalty. Perfect for families, tourists, and all biriyani lovers.</p>
+  <ul>
+    <li>⭐ Rating: 4.8 / 5</li>
+    <li>🧾 Reviews: 4,900+ customers</li>
+    <li>📍 Address: 603 Hospital Rd, Jaffna 40000</li>
+    <li>💰 Price Range: Rs. 1,000–2,000 per person</li>
+    <li>🍽 Services: Dine-in | Takeaway | Online Ordering</li>
+    <li>🕒 Timing: 11:00 AM – 10:30 PM</li>
+  </ul>
+</section>
+
+<!-- Signature Menu -->
+<section id="signature">
+  <h2 class="section-title">Signature Biriyanis</h2>
+  <div class="menu-grid">
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?chicken-biriyani" alt="Chicken Biriyani"><h3>Chicken Biriyani</h3></div>
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?mutton-biriyani" alt="Mutton Biriyani"><h3>Mutton Biriyani</h3></div>
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?chicken-65" alt="Chicken 65"><h3>Chicken 65 Biriyani</h3></div>
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?tandoori-chicken" alt="Tandoori Chicken"><h3>Tandoori Chicken Biriyani</h3></div>
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?prawns" alt="Prawns Chukka"><h3>Prawns Chukka</h3></div>
+    <div class="menu-item"><img src="https://source.unsplash.com/400x300/?chettinadu-chicken" alt="Chettinadu Chicken"><h3>Chettinadu Chicken Gravy</h3></div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <h2 class="section-title">What Our Customers Say</h2>
+  <div class="reviews">
+    <div class="review">“Food is superb with excellent customer service.”</div>
+    <div class="review">“One of the best authentic South Indian biriyanis in Jaffna.”</div>
+    <div class="review">“Perfect aroma, rich flavour, and well-cooked rice.”</div>
+    <div class="review">“Chicken biriyani and Chicken 65 biriyani are most popular.”</div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2 class="section-title">Gallery</h2>
+  <div class="gallery">
+    <img src="https://source.unsplash.com/400x300/?south-indian-food" alt="Gallery Image 1">
+    <img src="https://source.unsplash.com/400x300/?biriyani-plate" alt="Gallery Image 2">
+    <img src="https://source.unsplash.com/400x300/?restaurant-interior" alt="Gallery Image 3">
+    <img src="https://source.unsplash.com/400x300/?happy-customers" alt="Gallery Image 4">
+  </div>
+</section>
+
+<!-- Order Section -->
+<section id="order">
+  <h2 class="section-title">Order Your Royal Feast</h2>
+  <div class="buttons" style="justify-content:center; flex-wrap:wrap; gap:15px;">
+    <button onclick="window.location.href='#'">Order Now — Visit Us</button>
+    <button onclick="window.open('https://www.ubereats.com/lk','_blank')">Uber Eats</button>
+    <button onclick="window.open('https://qickfood.com/','_blank')">QickFood</button>
+    <button onclick="window.open('https://xeat.lk/','_blank')">Xeat</button>
+    <button onclick="window.open('https://pickme.lk/','_blank')">PickMe</button>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section id="final-cta" style="text-align:center;">
+  <h2>Not just biriyani — a royal experience.</h2>
+  <p>Taste the best biriyani in Jaffna today.</p>
+  <div class="buttons" style="justify-content:center;">
+    <button onclick="window.location.href='#order'">Dine-In / Takeaway</button>
+    <button onclick="window.open('https://www.ubereats.com/lk','_blank')">Order Online Now</button>
+  </div>
+</section>
+
+<!-- Sticky Order Button -->
+<div id="sticky-order">
+  <button onclick="window.location.href='#order'">Order Now</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>Follow us: #SalemRRBiriyani #BestBiriyaniInJaffna #JaffnaFoodies #SouthIndianTaste #RoyalDining #BiriyaniLovers #FoodieSriLanka #PremiumDining #AuthenticBiriyani #JaffnaEats</p>
+  <div>
+    <a href="https://www.ubereats.com/lk" target="_blank">Uber Eats</a>
+    <a href="https://qickfood.com/" target="_blank">QickFood</a>
+    <a href="https://xeat.lk/" target="_blank">Xeat</a>
+    <a href="https://pickme.lk/" target="_blank">PickMe</a>
+  </div>
+  <p>&copy; 2026 Salem RR Biriyani</p>
+</footer>
+
+<script>
+// Steam animation
+const hero = document.getElementById('hero');
+for(let i=0;i<20;i++){
+  let s = document.createElement('div');
+  s.classList.add('steam');
+  s.style.left = Math.random()*90 + '%';
+  s.style.animationDuration = (3 + Math.random()*3) + 's';
+  s.style.width = s.style.height = (10+Math.random()*20)+'px';
+  hero.appendChild(s);
+}
+
+// Spice particles
+const spiceContainer = document.getElementById('spice-container');
+const spiceCount = 50;
+for(let i=0;i<spiceCount;i++){
+  let s = document.createElement('div');
+  s.classList.add('spice');
+  s.style.left = Math.random()*100 + '%';
+  s.style.width = s.style.height = (3 + Math.random()*5) + 'px';
+  s.style.animationDuration = (5 + Math.random()*5) + 's';
+  s.style.backgroundColor = ['#FFD700','#FF4500','#FF6347'][Math.floor(Math.random()*3)];
+  s.style.opacity = Math.random()*0.7+0.3;
+  spiceContainer.appendChild(s);
+}
+
+// Reviews animation
+const reviews = document.querySelectorAll('.review');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+  });
+}, {threshold:0.2});
+reviews.forEach(r=>observer.observe(r));
+</script>
+
+</body>
+</html>
